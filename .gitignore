@@ -1,0 +1,25 @@
+# Local media, manuscripts, generated subtitles, and downloaded weights
+/input/*
+!/input/.gitkeep
+/output/*
+!/output/.gitkeep
+/models/*
+!/models/.gitkeep
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

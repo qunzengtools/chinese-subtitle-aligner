@@ -1,0 +1,10 @@
+input/*
+output/*
+models/*
+!input/.gitkeep
+!output/.gitkeep
+!models/.gitkeep
+.env
+__pycache__/
+*.pyc
+.git/

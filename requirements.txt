@@ -1,0 +1,7 @@
+# torch/torchaudio come from the base image (pytorch/pytorch:2.8.0-cuda12.8),
+# matching the validated torch 2.8.0. Do not add torch here.
+qwen-asr==0.0.6
+faster-whisper==1.2.1
+jieba==0.42.1
+zhconv==1.4.3
+modelscope==1.40.3

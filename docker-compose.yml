@@ -1,0 +1,31 @@
+# Independent compose project: does not touch existing containers,
+# maps no ports, only mounts input/output/models.
+name: subtitle-aligner
+
+services:
+  aligner:
+    build: .
+    image: subtitle-aligner:local
+    volumes:
+      - ./input:/data/input
+      - ./output:/data/output
+      - ./models:/data/models
+    environment:
+      # Model caches live in the models volume, downloaded on first run.
+      HF_HOME: /data/models/hf
+      MODELSCOPE_CACHE: /data/models/modelscope
+      # hf = Hugging Face, modelscope = ModelScope (faster in mainland China
+      # for the Qwen weights). Set in .env or override per run.
+      MODEL_SOURCE: ${MODEL_SOURCE:-hf}
+      # Optional HF mirror, e.g. https://hf-mirror.com (set in .env).
+      HF_ENDPOINT: ${HF_ENDPOINT:-https://huggingface.co}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    stdin_open: true
+    tty: true
+    # user: "1000:1000"   # optional non-root; may fail to write bind mounts
